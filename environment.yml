@@ -1,0 +1,19 @@
+# Main environment: reproduces all training, evaluation and statistical analyses
+# Usage: conda env create -f environment.yml && conda activate pfas-gnn
+name: pfas-gnn
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - chemprop==2.3.1        # all training/evaluation runs reported in the paper
+      - rdkit>=2024.3
+      - scikit-learn>=1.4
+      - scipy>=1.11
+      - scikit-posthocs>=0.11  # Friedman + Nemenyi statistics (Figures 3A/3B)
+      - pandas>=2.0
+      - openpyxl>=3.1          # reading si_small.xlsx / si_large.xlsx
+      - matplotlib>=3.8        # figures (incl. critical-difference diagrams)
+      - flask>=3.0             # prediction platform API

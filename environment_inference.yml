@@ -1,0 +1,15 @@
+# Minimal LEGACY environment — only needed to load the originally released
+# panel checkpoint (model_0.pt, saved under chemprop 1.x) inside ADMET-AI.
+# Newly trained checkpoints (chemprop 2.x) do NOT require this environment.
+# Usage: conda env create -f environment_inference.yml && conda activate pfas-inference
+name: pfas-inference
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.8
+  - pip
+  - pip:
+      - chemprop==1.7.1   # required to load chemprop 1.x checkpoints
+      - rdkit
+      - flask
